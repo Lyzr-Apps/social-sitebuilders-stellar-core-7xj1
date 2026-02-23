@@ -1,0 +1,74 @@
+{
+  "agent_name": "Engagement Strategist Agent",
+  "agent_id": "699c90b55e640bb8aab129e6",
+  "description": "Generates hashtag sets, CTA suggestions, optimal posting times, engagement prompts, and competitor differentiation strategies for Instagram",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "hashtag_strategy": {
+      "high_reach": ["string"],
+      "medium_reach": ["string"],
+      "niche": ["string"],
+      "branded": ["string"]
+    },
+    "posting_schedule": {
+      "best_days": ["string"],
+      "best_times": ["string"],
+      "frequency_recommendation": "string"
+    },
+    "cta_variations": [
+      {
+        "cta_text": "string",
+        "placement": "string",
+        "goal": "string"
+      }
+    ],
+    "engagement_tactics": [
+      {
+        "tactic": "string",
+        "how_to": "string",
+        "expected_impact": "string"
+      }
+    ],
+    "competitor_angles": [
+      {
+        "angle": "string",
+        "messaging": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "hashtag_strategy": {
+      "high_reach": ["sample string"],
+      "medium_reach": ["sample string"],
+      "niche": ["sample string"],
+      "branded": ["sample string"]
+    },
+    "posting_schedule": {
+      "best_days": ["sample string"],
+      "best_times": ["sample string"],
+      "frequency_recommendation": "sample string"
+    },
+    "cta_variations": [
+      {
+        "cta_text": "sample string",
+        "placement": "sample string",
+        "goal": "sample string"
+      }
+    ],
+    "engagement_tactics": [
+      {
+        "tactic": "sample string",
+        "how_to": "sample string",
+        "expected_impact": "sample string"
+      }
+    ],
+    "competitor_angles": [
+      {
+        "angle": "sample string",
+        "messaging": "sample string"
+      }
+    ]
+  }
+}

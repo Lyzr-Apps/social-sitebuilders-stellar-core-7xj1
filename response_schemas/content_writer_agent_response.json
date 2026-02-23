@@ -1,0 +1,48 @@
+{
+  "agent_name": "Content Writer Agent",
+  "agent_id": "699c90b518ce69090cab7424",
+  "description": "Crafts Instagram captions, story scripts, testimonial narratives, and portfolio descriptions optimized for engagement in a web design business brand voice",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "main_caption": {
+      "hook": "string",
+      "body": "string",
+      "cta": "string",
+      "full_caption": "string"
+    },
+    "short_caption": "string",
+    "story_slides": [
+      {
+        "slide_number": "number",
+        "text_overlay": "string",
+        "visual_suggestion": "string",
+        "cta_element": "string"
+      }
+    ],
+    "visual_direction": "string",
+    "content_type": "string",
+    "tone": "string"
+  },
+  "example_response": {
+    "main_caption": {
+      "hook": "sample string",
+      "body": "sample string",
+      "cta": "sample string",
+      "full_caption": "sample string"
+    },
+    "short_caption": "sample string",
+    "story_slides": [
+      {
+        "slide_number": 0,
+        "text_overlay": "sample string",
+        "visual_suggestion": "sample string",
+        "cta_element": "sample string"
+      }
+    ],
+    "visual_direction": "sample string",
+    "content_type": "sample string",
+    "tone": "sample string"
+  }
+}

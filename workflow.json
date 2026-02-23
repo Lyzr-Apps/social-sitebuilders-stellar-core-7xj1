@@ -1,0 +1,142 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Content Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Content Team Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699c90e15e640bb8aab129e8",
+        "agent_type": "manager",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1
+      },
+      {
+        "id": "trend_research_agent",
+        "type": "Agent",
+        "label": "Trend Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c90b5b12cc12ae420d346",
+        "agent_type": "sub-agent",
+        "parent_agent_id": "699c90e15e640bb8aab129e8",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.3,
+        "top_p": 1
+      },
+      {
+        "id": "content_writer_agent",
+        "type": "Agent",
+        "label": "Content Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c90b518ce69090cab7424",
+        "agent_type": "sub-agent",
+        "parent_agent_id": "699c90e15e640bb8aab129e8",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.75,
+        "top_p": 0.95
+      },
+      {
+        "id": "engagement_strategist_agent",
+        "type": "Agent",
+        "label": "Engagement Strategist Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c90b55e640bb8aab129e6",
+        "agent_type": "sub-agent",
+        "parent_agent_id": "699c90e15e640bb8aab129e8",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.6,
+        "top_p": 0.95
+      },
+      {
+        "id": "user_review",
+        "type": "Conditional",
+        "label": "User Review & Approval",
+        "nodeCategory": "conditional"
+      },
+      {
+        "id": "posting_agent",
+        "type": "Agent",
+        "label": "Instagram Posting Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c9106948869a40a159ea3",
+        "agent_type": "independent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Published Content",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "trend_research_agent" },
+      { "source": "manager_agent", "target": "content_writer_agent" },
+      { "source": "manager_agent", "target": "engagement_strategist_agent" },
+      { "source": "trend_research_agent", "target": "manager_agent" },
+      { "source": "content_writer_agent", "target": "manager_agent" },
+      { "source": "engagement_strategist_agent", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "user_review" },
+      { "source": "user_review", "target": "posting_agent" },
+      { "source": "user_review", "target": "manager_agent" },
+      { "source": "posting_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "content_team_coordinator": {
+      "agent_id": "699c90e15e640bb8aab129e8",
+      "name": "Content Team Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699c90b5b12cc12ae420d346",
+        "699c90b518ce69090cab7424",
+        "699c90b55e640bb8aab129e6"
+      ]
+    },
+    "trend_research_agent": {
+      "agent_id": "699c90b5b12cc12ae420d346",
+      "name": "Trend Research Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro"
+    },
+    "content_writer_agent": {
+      "agent_id": "699c90b518ce69090cab7424",
+      "name": "Content Writer Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "engagement_strategist_agent": {
+      "agent_id": "699c90b55e640bb8aab129e6",
+      "name": "Engagement Strategist Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "instagram_posting_agent": {
+      "agent_id": "699c9106948869a40a159ea3",
+      "name": "Instagram Posting Agent",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    }
+  }
+}

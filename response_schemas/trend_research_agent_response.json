@@ -1,0 +1,64 @@
+{
+  "agent_name": "Trend Research Agent",
+  "agent_id": "699c90b5b12cc12ae420d346",
+  "description": "Researches current Instagram trends, local business marketing patterns, competitor activity, and web design industry hashtags for the target niche using Perplexity built-in web search",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "trending_topics": [
+      {
+        "topic": "string",
+        "relevance_score": "string",
+        "description": "string"
+      }
+    ],
+    "hashtag_sets": [
+      {
+        "category": "string",
+        "hashtags": ["string"]
+      }
+    ],
+    "competitor_insights": [
+      {
+        "insight": "string",
+        "opportunity": "string"
+      }
+    ],
+    "content_recommendations": [
+      {
+        "format": "string",
+        "idea": "string",
+        "why_it_works": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "trending_topics": [
+      {
+        "topic": "sample string",
+        "relevance_score": "sample string",
+        "description": "sample string"
+      }
+    ],
+    "hashtag_sets": [
+      {
+        "category": "sample string",
+        "hashtags": ["sample string"]
+      }
+    ],
+    "competitor_insights": [
+      {
+        "insight": "sample string",
+        "opportunity": "sample string"
+      }
+    ],
+    "content_recommendations": [
+      {
+        "format": "sample string",
+        "idea": "sample string",
+        "why_it_works": "sample string"
+      }
+    ]
+  }
+}

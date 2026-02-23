@@ -1,0 +1,68 @@
+{
+  "agent_name": "Instagram Posting Agent",
+  "agent_id": "699c9106948869a40a159ea3",
+  "description": "Takes approved content and prepares it for Instagram posting with properly formatted captions, hashtags, and posting instructions ready for publication",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "formatted_post": {
+      "caption": "string",
+      "hashtags": "string",
+      "full_post_text": "string"
+    },
+    "posting_instructions": {
+      "recommended_time": "string",
+      "post_type": "string",
+      "steps": [
+        "string"
+      ]
+    },
+    "story_content": [
+      {
+        "slide_number": "number",
+        "content": "string",
+        "visual_note": "string"
+      }
+    ],
+    "optimization_notes": [
+      "string"
+    ],
+    "posting_checklist": [
+      {
+        "step": "string",
+        "completed": "boolean"
+      }
+    ]
+  },
+  "example_response": {
+    "formatted_post": {
+      "caption": "sample string",
+      "hashtags": "sample string",
+      "full_post_text": "sample string"
+    },
+    "posting_instructions": {
+      "recommended_time": "sample string",
+      "post_type": "sample string",
+      "steps": [
+        "sample string"
+      ]
+    },
+    "story_content": [
+      {
+        "slide_number": 0,
+        "content": "sample string",
+        "visual_note": "sample string"
+      }
+    ],
+    "optimization_notes": [
+      "sample string"
+    ],
+    "posting_checklist": [
+      {
+        "step": "sample string",
+        "completed": false
+      }
+    ]
+  }
+}

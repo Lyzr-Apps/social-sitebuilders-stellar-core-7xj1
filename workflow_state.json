@@ -1,0 +1,76 @@
+{
+  "app_name": "InstaGrowth",
+  "pattern": "Manager-Subagent + Independent Agent (Hybrid)",
+  "agents": {
+    "content_team_coordinator": {
+      "agent_id": "699c90e15e640bb8aab129e8",
+      "name": "Content Team Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "699c90b5b12cc12ae420d346",
+        "699c90b518ce69090cab7424",
+        "699c90b55e640bb8aab129e6"
+      ],
+      "capabilities": ["text"],
+      "trigger": "Generate Content button on Content Studio"
+    },
+    "trend_research_agent": {
+      "agent_id": "699c90b5b12cc12ae420d346",
+      "name": "Trend Research Agent",
+      "type": "sub-agent",
+      "parent_agent_id": "699c90e15e640bb8aab129e8",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": ["text", "web_search"],
+      "trigger": "Auto (via Manager)"
+    },
+    "content_writer_agent": {
+      "agent_id": "699c90b518ce69090cab7424",
+      "name": "Content Writer Agent",
+      "type": "sub-agent",
+      "parent_agent_id": "699c90e15e640bb8aab129e8",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.75,
+      "top_p": 0.95,
+      "capabilities": ["text"],
+      "trigger": "Auto (via Manager)"
+    },
+    "engagement_strategist_agent": {
+      "agent_id": "699c90b55e640bb8aab129e6",
+      "name": "Engagement Strategist Agent",
+      "type": "sub-agent",
+      "parent_agent_id": "699c90e15e640bb8aab129e8",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "capabilities": ["text"],
+      "trigger": "Auto (via Manager)"
+    },
+    "instagram_posting_agent": {
+      "agent_id": "699c9106948869a40a159ea3",
+      "name": "Instagram Posting Agent",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": ["text"],
+      "trigger": "Post to Instagram button after user approval"
+    }
+  },
+  "response_schemas": {
+    "trend_research_agent": "response_schemas/trend_research_agent_response.json",
+    "content_writer_agent": "response_schemas/content_writer_agent_response.json",
+    "engagement_strategist_agent": "response_schemas/engagement_strategist_agent_response.json",
+    "content_team_coordinator": "response_schemas/content_team_coordinator_response.json",
+    "instagram_posting_agent": "response_schemas/instagram_posting_agent_response.json"
+  }
+}
